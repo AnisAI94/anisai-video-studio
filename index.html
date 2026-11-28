@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171321">
+<title>Anis.AI Video Studio</title>
+<style>
+:root{font-family:Inter,system-ui,sans-serif;color:#f8f6fb;background:#100e17}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#38234b 0,#171321 42%,#100e17 80%);min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 60px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#e9b7d5,#a77be8);display:grid;place-items:center;color:#21142a;font-weight:900;font-size:21px}
+.brand h1{font-size:20px;margin:0}.brand p{margin:3px 0 0;color:#b9afc5;font-size:12px}
+.panel{background:#1c1926;border:1px solid #3c3349;border-radius:20px;padding:18px;margin:14px 0}
+.panel h2{font-size:16px;margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{margin:12px 0}.field label{display:block;color:#d7ccdf;font-size:12px;margin:0 0 7px}
+input,select,textarea{width:100%;background:#100e17;border:1px solid #494052;border-radius:11px;color:#fff;padding:12px;font:inherit;font-size:14px}
+textarea{min-height:145px;resize:vertical;line-height:1.5}.upload{border:1px dashed #806c92;border-radius:14px;padding:15px;text-align:center;background:#171321}
+.upload input{border:0;padding:8px}.preview{max-width:100%;max-height:300px;object-fit:contain;border-radius:12px;margin-top:10px}
+.btn{border:0;border-radius:12px;background:linear-gradient(100deg,#d9a7d1,#a78bea);color:#201329;font-weight:800;padding:14px 18px;width:100%;font-size:15px;cursor:pointer}
+.btn:disabled{opacity:.55}.muted{color:#b9afc5;font-size:12px;line-height:1.5}
+.status{padding:12px;border-radius:12px;background:#292335;color:#e8dff0;margin-top:12px;font-size:13px;white-space:pre-wrap}
+.video{width:100%;max-height:520px;margin-top:12px;border-radius:14px;background:#08070b}
+.pill{display:inline-block;border:1px solid #5d4c6a;border-radius:30px;padding:7px 11px;color:#dfd3e7;font-size:12px;margin:3px}
+.warning{color:#ffd89a}.hide{display:none}@media(max-width:650px){.grid{grid-template-columns:1fr}.wrap{padding:18px 12px 45px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="brand"><div class="logo">A</div><div><h1>Anis.AI Video Studio</h1><p>AI Affiliate Video • Product Consistency Lock</p></div></header>
+<section class="panel">
+<h2>1. Maklumat produk</h2>
+<div class="field"><label>Link produk (Shopee / TikTok Shop / Lazada)</label><input id="productLink" placeholder="Tampal link produk di sini"></div>
+<div class="grid">
+<div class="field"><label>Nama produk</label><input id="productName" placeholder="Contoh: Aurelia Blouse"></div>
+<div class="field"><label>Warna produk</label><input id="productColor" placeholder="Contoh: Dusty Rose"></div>
+</div>
+<div class="field"><label>Maklumat tambahan / USP</label><textarea id="details" placeholder="Material, cutting, saiz, kelebihan dan ciri produk..."></textarea></div>
+<div class="field upload"><label>Upload gambar produk (JPG / PNG / WebP, maksimum 12MB)</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp"><img id="preview" class="preview hide" alt="Pratonton produk"></div>
+<p class="muted">Pautan marketplace mungkin tidak boleh dibaca automatik kerana sekatan platform. Sahkan butiran dan gunakan gambar rujukan.</p>
+</section>
+<section class="panel">
+<h2>2. Tetapan video</h2>
+<div class="grid">
+<div class="field"><label>Tempoh</label><select id="duration"><option value="10">10 saat — jana terus</option><option value="15">15 saat — prompt sahaja</option><option value="20">20 saat — prompt sahaja</option></select></div>
+<div class="field"><label>Gaya video</label><select id="style"><option>Luxury Walk</option><option>Catwalk</option><option>OOTD Mirror</option><option>Soft Lifestyle</option><option>Product Close-up</option></select></div>
+<div class="field"><label>Persona voiceover</label><select id="voice"><option>Luxury Narrator — wanita</option><option>Wanita santai Gen Z</option><option>Wanita matang dan elegan</option><option>Suara lelaki profesional</option><option>Tiada voiceover</option></select></div>
+<div class="field"><label>Nisbah video</label><select id="ratio"><option value="720:1280">9:16 — TikTok / Reels</option><option value="1280:720">16:9 — Landscape</option><option value="960:960">1:1 — Square</option></select></div>
+</div>
+<div class="field"><label>Prompt video (boleh edit)</label><textarea id="prompt"></textarea></div>
+<span class="pill">Product Lock</span><span class="pill">Malay sales script</span><span class="pill">Vertical video</span>
+<p class="muted warning">Integrasi Runway starter: satu klip terus maksimum 10 saat. Pilihan 15/20 saat hanya menyediakan prompt buat masa ini.</p>
+</section>
+<section class="panel">
+<h2>3. Jana video sebenar</h2>
+<p class="muted">Server mesti mempunyai RUNWAY_API_KEY yang sah. Kunci API disimpan di Railway Variables, bukan dalam browser.</p>
+<button class="btn" id="generate">Generate Video 10 Saat</button>
+<div id="status" class="status">Sedia. Muat naik gambar produk dan semak prompt.</div>
+<video id="video" class="video hide" controls playsinline></video>
+<a id="download" class="pill hide" download="anisai-video.mp4">Muat turun MP4</a>
+</section>
+<footer class="muted">Anis.AI • Starter build. Login, database dan storan projek kekal belum disediakan.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id),image=$("image"),preview=$("preview"),prompt=$("prompt"),duration=$("duration"),generate=$("generate");
+const makePrompt=()=>{
+ const n=$("productName").value||"produk dalam gambar rujukan",c=$("productColor").value||"warna asal dalam gambar",d=$("details").value,s=$("style").value,v=$("voice").value;
+ return "Create a premium "+s+" affiliate fashion video for "+n+". STRICT PRODUCT CONSISTENCY LOCK: use the uploaded reference image as exact product reference. Preserve original "+c+", silhouette, cut, collar, buttons, sleeves, cuffs, seams, fabric texture, print and every visible design detail from beginning to end. Do not redesign, recolor, add or remove product features. Realistic human motion, natural fabric movement, elegant lighting, polished commercial cinematography, clear product visibility, no text overlays, no collage, no storyboard panels. Product information: "+d+". Voiceover direction: "+v+". Malaysian Malay sales tone, natural pacing, clear product showcase and concise call to action.";
+};
+["productName","productColor","details","style","voice"].forEach(id=>$(id).addEventListener("input",()=>prompt.value=makePrompt()));
+prompt.value=makePrompt();
+duration.addEventListener("change",()=>generate.textContent=duration.value==="10"?"Generate Video 10 Saat":"Jana Prompt "+duration.value+" Saat");
+image.addEventListener("change",()=>{const f=image.files[0];if(f){preview.src=URL.createObjectURL(f);preview.classList.remove("hide");}});
+generate.addEventListener("click",async()=>{
+ if(duration.value!=="10"){prompt.value=makePrompt()+"\n\nDuration requested: "+duration.value+" seconds. Create sequential shots with continuity; do not change product."; $("status").textContent="Prompt "+duration.value+" saat disediakan. Jana MP4 terus hanya tersedia untuk 10 saat.";return;}
+ if(!image.files[0]){$("status").textContent="Sila upload gambar produk dahulu.";return;}
+ generate.disabled=true;$("status").textContent="Menghantar permintaan kepada Runway...";$("video").classList.add("hide");$("download").classList.add("hide");
+ try{
+  const fd=new FormData();fd.append("image",image.files[0]);fd.append("duration","10");fd.append("ratio",$("ratio").value);fd.append("prompt",prompt.value);fd.append("model","gen4_turbo");
+  const r=await fetch("/api/generate",{method:"POST",body:fd}),b=await r.json();if(!r.ok)throw Error(b.error||"Permintaan gagal");if(!b.taskId)throw Error("Task ID tidak diterima");
+  $("status").textContent="Task diterima: "+b.taskId+" — sedang menjana...";
+  let done=false;
+  for(let i=0;i<60;i++){
+   await new Promise(ok=>setTimeout(ok,5000));
+   const sr=await fetch("/api/tasks/"+encodeURIComponent(b.taskId)),t=await sr.json();if(!sr.ok)throw Error(t.error||"Semakan status gagal");
+   $("status").textContent="Status: "+(t.status||"PROCESSING")+" ("+(i+1)+"/60)";
+   if(t.status==="SUCCEEDED"){const url=t.output&&t.output[0];if(!url)throw Error("URL video tiada");$("video").src=url;$("video").classList.remove("hide");$("download").href=url;$("download").classList.remove("hide");$("status").textContent="Video berjaya dijana. Pratonton atau muat turun MP4.";done=true;break;}
+   if(["FAILED","CANCELED"].includes(t.status))throw Error(t.failure||t.status);
+  }
+  if(!done)$("status").textContent="Task masih berjalan. Simpan task ID untuk semakan: "+b.taskId;
+ }catch(e){$("status").textContent="Tidak berjaya: "+e.message;}finally{generate.disabled=false;}
+});
+</script>
+</body></html>
